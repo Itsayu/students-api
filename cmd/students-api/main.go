@@ -36,6 +36,9 @@ func main() {
 	// for getting the students details by id, we can add another handler like this
 	router.HandleFunc("GET /api/students/{id}", student.GetById(storage))
 
+	// for getting the list of students, we can add another handler like this
+	router.HandleFunc("GET /api/students", student.GetList(storage))
+
 	// setup server
 	server := http.Server{
 		Addr:    cfg.Addr,

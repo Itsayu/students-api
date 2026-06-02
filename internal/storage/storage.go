@@ -8,4 +8,7 @@ type Storage interface {
 
 	// GetStudentById gets a student by id from the storage
 	GetStudentById(id int64) (types.Student, error)
+
+	// GetStudents gets the list of students from the storage
+	GetStudents() ([]types.Student, error)
 }

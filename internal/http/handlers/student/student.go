@@ -84,3 +84,18 @@ func GetById(storage storage.Storage) http.HandlerFunc {
 		response.WriteJson(w, http.StatusOK, student)
 	}
 }
+
+// GetList is a handler function that gets the list of students from the storage and returns it as json response
+func GetList(storage storage.Storage) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		slog.Info("Getting the list of students")
+		students, err := storage.GetStudents()
+		if err != nil {
+			slog.Error("error getting students")
+			response.WriteJson(w, http.StatusInternalServerError, err)
+			return
+		}
+		response.WriteJson(w, http.StatusOK, students)
+	}
+}
+	
