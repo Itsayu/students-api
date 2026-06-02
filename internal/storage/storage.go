@@ -1,6 +1,11 @@
 package storage
 
+import "github.com/itsayu/students-api/internal/types"
+
 type Storage interface {
 	// CreateStudent creates a new student in the storage
 	CreateStudent(name, email string, age int) (int64, error)
+
+	// GetStudentById gets a student by id from the storage
+	GetStudentById(id int64) (types.Student, error)
 }
