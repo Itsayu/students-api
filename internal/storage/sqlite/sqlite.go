@@ -91,7 +91,7 @@ func (s *Sqlite) GetStudents() ([]types.Student, error) {
 	defer rows.Close()
 
 	var students []types.Student
-	
+
 	for rows.Next() {
 		var student types.Student
 		
@@ -102,4 +102,31 @@ func (s *Sqlite) GetStudents() ([]types.Student, error) {
 		students = append(students, student)
 	}
 	return students, nil
+}
+
+func (s *Sqlite) UpdateStudent(id int64, name, email string, age int) (types.Student, error) {
+	stmt, err := s.Db.Prepare("UPDATE students SET name = ?, email = ?, age = ? WHERE id = ?")
+	if err != nil {
+		return types.Student{}, err
+	}
+	defer stmt.Close()
+	_, err = stmt.Exec(name, email, age, id)
+	if err != nil {
+		return types.Student{}, err
+	}
+
+	return s.GetStudentById(id)
+}
+
+func (s *Sqlite) DeleteStudent(id int64) error {
+	stmt, err := s.Db.Prepare("DELETE FROM students WHERE id = ?")
+	if err != nil {
+		return err
+	}
+	defer stmt.Close()
+	_, err = stmt.Exec(id)
+	if err != nil {
+		return err
+	}
+	return nil
 }

@@ -39,6 +39,12 @@ func main() {
 	// for getting the list of students, we can add another handler like this
 	router.HandleFunc("GET /api/students", student.GetList(storage))
 
+	// update handlers can also be added in a similar way
+	router.HandleFunc("PUT /api/students/{id}", student.Update(storage))
+
+	// for deleting a student, we can add another handler like this
+	router.HandleFunc("DELETE /api/students/{id}", student.Delete(storage))
+
 	// setup server
 	server := http.Server{
 		Addr:    cfg.Addr,

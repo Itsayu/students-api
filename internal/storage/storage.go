@@ -11,4 +11,10 @@ type Storage interface {
 
 	// GetStudents gets the list of students from the storage
 	GetStudents() ([]types.Student, error)
+
+	// UpdateStudent updates a student in the storage
+	UpdateStudent(id int64, name, email string, age int) (types.Student, error)
+
+	// DeleteStudent deletes a student from the storage
+	DeleteStudent(id int64) error
 }
